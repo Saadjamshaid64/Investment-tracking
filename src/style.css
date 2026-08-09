@@ -1,0 +1,210 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * PortfolioPro design system — "terminal-luxe" investment aesthetic.
+ * Syne (display) + DM Sans (body) + JetBrains Mono (numerics).
+ * Light theme on :root, dark theme on .dark. Never hardcode colors in components.
+ */
+
+
+@theme inline {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-gold: var(--gold);
+  --color-info: var(--info);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --animate-fade-up: fadeUp 0.4s ease forwards;
+  --animate-slide-in: slideIn 0.3s ease forwards;
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slideIn {
+    0% {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Light theme — warm paper surfaces, same emerald accent */
+  --background: oklch(0.982 0.003 265);
+  --foreground: oklch(0.215 0.014 265);
+  --surface: oklch(0.982 0.003 265);
+  --surface-1: oklch(1 0 0);
+  --surface-2: oklch(0.962 0.005 265);
+  --surface-3: oklch(0.932 0.008 265);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.215 0.014 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.215 0.014 265);
+
+  --primary: oklch(0.62 0.132 168);
+  --primary-foreground: oklch(0.99 0.002 265);
+  --secondary: oklch(0.962 0.005 265);
+  --secondary-foreground: oklch(0.215 0.014 265);
+  --muted: oklch(0.962 0.005 265);
+  --muted-foreground: oklch(0.505 0.014 265);
+  --accent: oklch(0.932 0.008 265);
+  --accent-foreground: oklch(0.215 0.014 265);
+
+  --gain: oklch(0.58 0.135 168);
+  --loss: oklch(0.552 0.196 12);
+  --gold: oklch(0.688 0.142 78);
+  --info: oklch(0.56 0.158 258);
+
+  --destructive: oklch(0.552 0.196 12);
+  --destructive-foreground: oklch(0.99 0.002 265);
+
+  --border: oklch(0.215 0.014 265 / 10%);
+  --border-strong: oklch(0.215 0.014 265 / 20%);
+  --input: oklch(0.215 0.014 265 / 12%);
+  --ring: oklch(0.62 0.132 168 / 35%);
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(0.168 0.011 265);
+  --foreground: oklch(0.98 0.002 265);
+  --surface: oklch(0.168 0.011 265);
+  --surface-1: oklch(0.212 0.013 265);
+  --surface-2: oklch(0.252 0.016 265);
+  --surface-3: oklch(0.302 0.022 265);
+
+  --card: oklch(0.212 0.013 265);
+  --card-foreground: oklch(0.98 0.002 265);
+  --popover: oklch(0.252 0.016 265);
+  --popover-foreground: oklch(0.98 0.002 265);
+
+  --primary: oklch(0.845 0.168 168);
+  --primary-foreground: oklch(0.168 0.011 265);
+  --secondary: oklch(0.252 0.016 265);
+  --secondary-foreground: oklch(0.98 0.002 265);
+  --muted: oklch(0.252 0.016 265);
+  --muted-foreground: oklch(0.68 0.014 265);
+  --accent: oklch(0.302 0.022 265);
+  --accent-foreground: oklch(0.98 0.002 265);
+
+  --gain: oklch(0.845 0.168 168);
+  --loss: oklch(0.672 0.201 12);
+  --gold: oklch(0.828 0.157 78);
+  --info: oklch(0.71 0.148 258);
+
+  --destructive: oklch(0.672 0.201 12);
+  --destructive-foreground: oklch(0.98 0.002 265);
+
+  --border: oklch(1 0 0 / 8%);
+  --border-strong: oklch(1 0 0 / 16%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.845 0.168 168 / 40%);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-border bg-surface-1;
+  }
+
+  .stat-card {
+    @apply flex flex-col gap-1 rounded-2xl border border-border bg-surface-1 p-5;
+  }
+
+
+  .input-base {
+    @apply w-full rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm text-foreground transition-all duration-200 placeholder:text-muted-foreground focus:border-primary/50 focus:ring-1 focus:ring-ring focus:outline-none;
+  }
+
+  .btn-primary {
+    @apply cursor-pointer rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground transition-all duration-150 hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply cursor-pointer rounded-xl border border-border bg-surface-2 px-5 py-2.5 font-medium text-muted-foreground transition-all duration-150 hover:border-border-strong hover:bg-surface-3 hover:text-foreground active:scale-95 disabled:opacity-50;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium;
+  }
+
+  .num {
+    @apply font-mono tabular-nums;
+  }
+}
