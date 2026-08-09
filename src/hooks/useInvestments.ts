@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/lib/db";
 import type { Asset, PriceSnapshot, Transaction } from "@/lib/portfolio";
 import { buildHistory, buildPortfolio } from "@/lib/portfolio";
-import type { Category, Period } from "@/lib/calculations";
+import type { Category, Period } from "@/lib/calculation";
 
 export interface Profile {
   id: string;

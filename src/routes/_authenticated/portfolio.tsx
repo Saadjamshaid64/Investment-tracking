@@ -17,7 +17,7 @@ import {
   formatPercent,
   getPLColor,
   type Category,
-} from "@/lib/calculations";
+} from "@/lib/calculation";
 import type { AssetPortfolioData } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/_authenticated/portfolio")({

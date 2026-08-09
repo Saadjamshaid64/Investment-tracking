@@ -30,7 +30,7 @@ import {
   getPLColor,
   type Category,
   type Period,
-} from "@/lib/calculations";
+} from "@/lib/calculation";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
