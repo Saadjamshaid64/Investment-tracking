@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
 import { useProfile, useSessionUser, useUpdateProfile } from "@/hooks/useInvestments";
-import { CURRENCIES } from "@/lib/calculations";
+import { CURRENCIES } from "@/lib/calculation";
 
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
